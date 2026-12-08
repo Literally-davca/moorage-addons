@@ -1,0 +1,12 @@
+{
+  "id": "beszel-hub",
+  "name": "Beszel Hub",
+  "version": "1",
+  "kind": "sidecar",
+  "category": "Monitoring",
+  "description": "Lightweight server and container resource monitoring hub (henrygd/beszel) with historical charts and alerts.",
+  "resources": {
+    "ram": "~25 MB",
+    "cpu": "< 1% idle"
+  }
+}

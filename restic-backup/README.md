@@ -17,6 +17,10 @@ When you add the add-on, Moorage writes the host-specific values the add-on uses
 
 The `add-ons` stack updates automatically (`:latest`), so the Restic image stays current.
 
+## Stack snapshots
+
+**Settings → Add-ons → Restic volume backups → Also back up stack snapshots** (off by default) mounts the host's Moorage snapshot folder read-only, so stack snapshots leave the server with the next run and follow the same retention. Unfinished files are skipped. It needs Moorage's data on that host to be a bind mount. If you added Restic before this option existed, uninstall it and add it again (your `.env`, including `RESTIC_PASSWORD`, should be copied first).
+
 ## Options (`add-ons/.env`)
 
 | Variable | Default | Meaning |

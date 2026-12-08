@@ -1,7 +1,7 @@
 {
   "id": "restic-backup",
   "name": "Restic volume backups",
-  "version": "2",
+  "version": "3",
   "kind": "sidecar",
   "category": "Backups",
   "description": "Encrypted, deduplicated daily backups of the stacks folder into <data>/backups, ready right after adding (password and paths are filled in).",

@@ -1,0 +1,12 @@
+{
+  "id": "beszel-agent",
+  "name": "Beszel Agent",
+  "version": "1",
+  "kind": "sidecar",
+  "category": "Monitoring",
+  "description": "Lightweight host and Docker metrics collector (henrygd/beszel-agent) for any Moorage host.",
+  "resources": {
+    "ram": "~15 MB",
+    "cpu": "< 1%"
+  }
+}

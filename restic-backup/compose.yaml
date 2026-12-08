@@ -11,9 +11,9 @@ services:
         set -u
         restic cat config >/dev/null 2>&1 || restic init || exit 1
         while true; do
-          echo "$$(date -Iseconds) backup of /backup/stacks"
-          restic backup /backup/stacks --tag moorage --host "$${BACKUP_HOST}" || echo "backup failed"
-          restic forget --prune --tag moorage --keep-daily "$${KEEP_DAILY}" --keep-weekly "$${KEEP_WEEKLY}" --keep-monthly "$${KEEP_MONTHLY}" || echo "prune failed"
+          echo "$$(date -Iseconds) backup of /backup/stacks and /backup/snapshots"
+          restic backup /backup/stacks /backup/snapshots --exclude '*.partial' --exclude '.cfg-*' --exclude '.db-*' --exclude '.img-*' --tag moorage --host "$${BACKUP_HOST}" || echo "backup failed"
+          restic forget --prune --group-by host,tags --tag moorage --keep-daily "$${KEEP_DAILY}" --keep-weekly "$${KEEP_WEEKLY}" --keep-monthly "$${KEEP_MONTHLY}" || echo "prune failed"
           sleep "$${BACKUP_INTERVAL}"
         done
     environment:
@@ -28,6 +28,8 @@ services:
       GOGC: "20"
     volumes:
       - ${MOORAGE_STACKS_DIR:-/opt/stacks}:/backup/stacks:ro
+      # Moorage's stack snapshots, when "Also back up stack snapshots" is on; empty otherwise
+      - ${RESTIC_SNAPSHOTS_DIR:-restic-no-snapshots}:/backup/snapshots:ro
       - ${MOORAGE_BACKUPS_DIR:-restic-repo}:/backup/repo
       - restic-cache:/root/.cache/restic
     mem_limit: 256m
@@ -35,3 +37,4 @@ services:
 volumes:
   restic-repo:
   restic-cache:
+  restic-no-snapshots:

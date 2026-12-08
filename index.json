@@ -132,7 +132,7 @@
     {
       "id": "restic-backup",
       "name": "Restic volume backups",
-      "version": "2",
+      "version": "3",
       "kind": "sidecar",
       "category": "Backups",
       "description": "Encrypted, deduplicated daily backups of the stacks folder into <data>/backups, ready right after adding (password and paths are filled in).",
@@ -168,7 +168,8 @@
         "ram": "+30–60 MB",
         "cpu": "~1% at 100 lines/s"
       },
-      "readme": "log-shipper/README.md"
+      "readme": "log-shipper/README.md",
+      "compose": "log-shipper/compose.yaml"
     },
     {
       "id": "node-exporter",
@@ -181,7 +182,8 @@
         "ram": "+10–20 MB",
         "cpu": "< 1%"
       },
-      "readme": "node-exporter/README.md"
+      "readme": "node-exporter/README.md",
+      "compose": "node-exporter/compose.yaml"
     }
   ]
 }
